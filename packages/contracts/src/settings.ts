@@ -342,6 +342,12 @@ export const BrowserCustomSearchUrl = Schema.String.check(
   Schema.isMaxLength(BROWSER_CUSTOM_SEARCH_URL_MAX_LENGTH),
 );
 
+/** The site the titlebar's Read button opens; that site's pages render as e-ink paper. */
+export const DEFAULT_BROWSER_READING_URL = "https://weread.qq.com/";
+export const BrowserReadingUrl = Schema.String.check(
+  Schema.isMaxLength(BROWSER_CUSTOM_SEARCH_URL_MAX_LENGTH),
+);
+
 export const LoadBalancingWeights = Schema.Record(
   TrimmedNonEmptyString,
   Schema.Int.check(Schema.isBetween({ minimum: 0, maximum: 100 })),
@@ -465,6 +471,10 @@ export const ClientSettingsSchema = Schema.Struct({
   // Kept when the engine is switched away from "custom" so switching back restores it.
   browserCustomSearchUrl: BrowserCustomSearchUrl.pipe(
     Schema.withDecodingDefault(Effect.succeed("")),
+  ),
+
+  browserReadingUrl: BrowserReadingUrl.pipe(
+    Schema.withDecodingDefault(Effect.succeed(DEFAULT_BROWSER_READING_URL)),
   ),
 
   browserAutoShowFloatingPreview: Schema.Boolean.pipe(
@@ -2123,6 +2133,7 @@ export const ClientSettingsPatch = Schema.Struct({
   browserLinkTarget: Schema.optionalKey(BrowserLinkTarget),
   browserSearchEngine: Schema.optionalKey(BrowserSearchEngine),
   browserCustomSearchUrl: Schema.optionalKey(BrowserCustomSearchUrl),
+  browserReadingUrl: Schema.optionalKey(BrowserReadingUrl),
   browserAutoShowFloatingPreview: Schema.optionalKey(Schema.Boolean),
   browserProfiles: Schema.optionalKey(Schema.Array(BrowserProfile)),
   browserDefaultProfileId: Schema.optionalKey(BrowserProfileId),

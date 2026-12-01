@@ -12893,5 +12893,9 @@
   "f6a91589456cca50": "Genehmigt",
   "c92657bb7f2293ff": "Genehmigung nötig",
   "f1e5c1be1ac92361": "Genehmigen",
-  "fcb5f3c4d4753326": "Über diese Verbindung lassen sich keine Befehle genehmigen. Verwende einen Client, der das Terminal verwenden darf."
+  "fcb5f3c4d4753326": "Über diese Verbindung lassen sich keine Befehle genehmigen. Verwende einen Client, der das Terminal verwenden darf.",
+  "ff545ba23dc2c350": "Lesen",
+  "4333d0591ad46045": "Lese-Website",
+  "91589a9a4e4bf3a3": "Was die Lesen-Schaltfläche öffnet. Ihre Seiten sehen aus wie E-Ink-Papier.",
+  "bd96087950999f59": "Lese-Website auf Standard zurücksetzen"
 }

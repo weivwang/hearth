@@ -19,6 +19,7 @@ import {
   DEFAULT_BROWSER_PROFILE_ID,
   DEFAULT_BROWSER_LINK_TARGET,
   DEFAULT_BROWSER_RECORDING_FRAME_RATE,
+  DEFAULT_BROWSER_READING_URL,
   DEFAULT_BROWSER_SEARCH_ENGINE,
   DEFAULT_BROWSER_VIEWPORT,
   DEFAULT_PREVIEW_APPEARANCE,
@@ -837,6 +838,45 @@ function BrowserSearchEngineSetting() {
         />
       ) : null}
     </>
+  );
+}
+
+function BrowserReadingUrlSetting({ disabled }: { readonly disabled: boolean }) {
+  const gt = useGT();
+  const readingUrl = useClientSettings((settings) => settings.browserReadingUrl);
+  const updateSettings = useUpdateScopedSettings();
+
+  return (
+    <SettingsRow
+      title={gt("Reading site")}
+      devicePreference
+      description={gt("What the Reading button opens. Its pages look like e-ink paper.")}
+      resetAction={
+        readingUrl === DEFAULT_BROWSER_READING_URL ? null : (
+          <SettingResetButton
+            ariaLabel={gt("Reset reading site to default")}
+            onClick={() => updateSettings({ browserReadingUrl: DEFAULT_BROWSER_READING_URL })}
+          />
+        )
+      }
+      control={
+        <DraftInput
+          nativeInput
+          size="sm"
+          className="w-full sm:w-64"
+          aria-label={gt("Reading site")}
+          placeholder={DEFAULT_BROWSER_READING_URL}
+          autoCapitalize="none"
+          spellCheck={false}
+          disabled={disabled}
+          maxLength={BROWSER_CUSTOM_SEARCH_URL_MAX_LENGTH}
+          value={readingUrl}
+          onCommit={(next) =>
+            updateSettings({ browserReadingUrl: next.trim() || DEFAULT_BROWSER_READING_URL })
+          }
+        />
+      }
+    />
   );
 }
 
@@ -1708,6 +1748,7 @@ export function BrowserSettingsPanel() {
           <BrowserProfilesSetting disabled={desktopOnly} />
           <BrowserLinkTargetSetting disabled={desktopOnly} />
           <BrowserAutoShowFloatingPreviewSetting disabled={desktopOnly} />
+          <BrowserReadingUrlSetting disabled={desktopOnly} />
         </SettingsUnavailableGroup>
         {/* Not desktop-only: web clients search from server-run browser tabs too. */}
         <BrowserSearchEngineSetting />

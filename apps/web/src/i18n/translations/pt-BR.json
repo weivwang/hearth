@@ -12893,5 +12893,9 @@
   "f6a91589456cca50": "Aprovado",
   "c92657bb7f2293ff": "Precisa de aprovação",
   "f1e5c1be1ac92361": "Aprovar",
-  "fcb5f3c4d4753326": "Esta conexão não pode aprovar comandos. Use um cliente que possa usar o terminal."
+  "fcb5f3c4d4753326": "Esta conexão não pode aprovar comandos. Use um cliente que possa usar o terminal.",
+  "ff545ba23dc2c350": "Leitura",
+  "4333d0591ad46045": "Site de leitura",
+  "91589a9a4e4bf3a3": "O que o botão Leitura abre. As páginas parecem papel de tinta eletrônica.",
+  "bd96087950999f59": "Redefinir o site de leitura"
 }

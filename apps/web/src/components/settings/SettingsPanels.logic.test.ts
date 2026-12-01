@@ -94,6 +94,15 @@ describe("getChangedBrowserSettingLabels", () => {
       }),
     ).toEqual(["Search engine"]);
   });
+
+  it("counts a changed reading site so restore puts WeChat Read back", () => {
+    expect(
+      getChangedBrowserSettingLabels({
+        ...DEFAULT_UNIFIED_SETTINGS,
+        browserReadingUrl: "https://example.com/books",
+      }),
+    ).toEqual(["Reading site"]);
+  });
 });
 
 describe("auto-settle days field", () => {
