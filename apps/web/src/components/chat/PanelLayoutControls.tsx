@@ -12,7 +12,6 @@ import { memo, type ReactNode, useLayoutEffect, useRef } from "react";
 import { cn } from "~/lib/utils";
 
 import type { ThreadPanelPresentation } from "../../rightPanelLayout";
-import { Button } from "../ui/button";
 import { PopoverCreateHandle, PopoverTrigger } from "../ui/popover";
 import { useMobileSidebarSheetMounted } from "../ui/sidebar";
 import { Toggle } from "../ui/toggle";
@@ -40,7 +39,8 @@ export interface PanelLayoutControlsProps {
   onToggleThreadPanel: () => void;
   onToggleRightPanel: () => void;
   /** Opens the reading site in the right panel; the Read button shows only when this is set. */
-  onOpenReading?: () => void;
+  readingOpen?: boolean;
+  onToggleReading?: () => void;
 }
 
 export const PanelLayoutControls = memo(function PanelLayoutControls({
@@ -61,7 +61,8 @@ export const PanelLayoutControls = memo(function PanelLayoutControls({
   onToggleTerminal,
   onToggleThreadPanel,
   onToggleRightPanel,
-  onOpenReading,
+  readingOpen = false,
+  onToggleReading,
 }: PanelLayoutControlsProps) {
   const gt = useGT();
   const threadPanelToggle = (
@@ -99,21 +100,20 @@ export const PanelLayoutControls = memo(function PanelLayoutControls({
       data-panel-layout-controls
     >
       {showThreadPanelControl ? threadPanelControl : null}
-      {showRightPanelControl && onOpenReading ? (
+      {showRightPanelControl && onToggleReading ? (
         <Tooltip>
-          <TooltipTrigger
-            render={
-              <Button
-                className="shrink-0 [-webkit-app-region:no-drag]"
-                onClick={onOpenReading}
-                aria-label={gt("Reading")}
-                variant="ghost"
-                size="icon-sm"
-              >
-                <BookOpenIcon className="size-4" />
-              </Button>
-            }
-          />
+          <TooltipTrigger render={<span className="flex shrink-0" />}>
+            <Toggle
+              className="shrink-0 [-webkit-app-region:no-drag]"
+              pressed={readingOpen}
+              onPressedChange={onToggleReading}
+              aria-label={gt("Reading")}
+              variant="ghost"
+              size="sm"
+            >
+              <BookOpenIcon className="size-4" />
+            </Toggle>
+          </TooltipTrigger>
           <TooltipPopup side="bottom">{gt("Reading")}</TooltipPopup>
         </Tooltip>
       ) : null}

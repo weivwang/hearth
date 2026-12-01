@@ -12,7 +12,7 @@ import {
   takeThumbButtonNavigation,
 } from "~/components/preview/thumbButtons";
 import { usePreviewBridge } from "~/components/preview/usePreviewBridge";
-import { useClientSettings, useClientSettingsHydrated } from "~/hooks/useSettings";
+import { useClientSettingsHydrated } from "~/hooks/useSettings";
 import { useViewportSize } from "~/hooks/useViewportSize";
 import { cn, isMacPlatform } from "~/lib/utils";
 
@@ -31,7 +31,6 @@ import { BrowserViewportResizeHandles } from "./BrowserViewportResizeHandles";
 import { acquireDesktopTab, type AcquiredDesktopTab, withDesktopTab } from "./desktopTabLifetime";
 import { resolveHostedBrowserWebviewWrapperStyle } from "./hostedBrowserWebviewStyle";
 import { usePreviewWebviewConfig } from "./previewWebviewConfigState";
-import { readingModeFor } from "./readingMode";
 import { useBrowserLayoutZoomFactor } from "./useBrowserLayoutZoomFactor";
 import { useBrowserViewportResize } from "./useBrowserViewportResize";
 import {
@@ -46,8 +45,6 @@ interface ElectronWebview extends HTMLElement {
   preload?: string;
   webpreferences?: string;
   getWebContentsId: () => number;
-  getURL: () => string;
-  insertCSS: (css: string) => Promise<string>;
   executeJavaScript: (code: string, userGesture?: boolean) => Promise<unknown>;
 }
 
@@ -234,34 +231,6 @@ export function HostedBrowserWebview(props: {
     config,
     runtimeTabId,
     // oxlint-disable-next-line react/exhaustive-effect-dependencies -- A crash recovery remounts the webview under a new key, so the listeners attach to the new element.
-    webviewGeneration,
-  ]);
-
-  const readingUrl = useClientSettings((settings) => settings.browserReadingUrl);
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- styles the reading site's pages as e-ink paper each time the guest finishes loading a document
-  useEffect(() => {
-    const webview = webviewRef.current;
-    if (!clientSettingsHydrated || !webview || !config) return;
-    const applyReadingMode = () => {
-      let pageUrl: string;
-      try {
-        pageUrl = webview.getURL();
-      } catch {
-        return; // Not attached yet; dom-ready calls back once it is.
-      }
-      const mode = readingModeFor(pageUrl, readingUrl);
-      if (mode === null) return;
-      void webview.insertCSS(mode.css).catch(() => undefined);
-      void webview.executeJavaScript(mode.script).catch(() => undefined);
-    };
-    webview.addEventListener("dom-ready", applyReadingMode);
-    applyReadingMode();
-    return () => webview.removeEventListener("dom-ready", applyReadingMode);
-  }, [
-    clientSettingsHydrated,
-    config,
-    readingUrl,
-    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- A crash recovery remounts the webview under a new key, so the listener attaches to the new element.
     webviewGeneration,
   ]);
 

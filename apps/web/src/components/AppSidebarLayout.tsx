@@ -13,6 +13,7 @@ import { useLocation, useRouter, type AnyRouter } from "@tanstack/react-router";
 import { moveWorkspaceFocus, workspaceAreaProps } from "../lib/workspaceFocus";
 import { isCommandPaletteOpen } from "../commandPaletteBus";
 import { isElectron } from "../env";
+import { ReadingSidebar, useReadingSidebarInsetStyle } from "./ReadingSidebar";
 import {
   releaseThreadUndoShortcut,
   threadUndoClaimsShortcut,
@@ -459,7 +460,9 @@ export function AppSidebarLayout({
       ? { "--workspace-controls-left": MACOS_TRAFFIC_LIGHTS_LEFT_INSET }
       : {}
   ) as CSSProperties;
+  const readingSidebarInsetStyle = useReadingSidebarInsetStyle();
   const sidebarProviderStyle = {
+    ...readingSidebarInsetStyle,
     "--sidebar-width": `${clampThreadSidebarWidth(sidebarWidth, sidebarMinimumWidth, sidebarMaximumWidth)}px`,
     "--panel-animation-duration": `${panelAnimationDurationMs}ms`,
     ...windowControlsInsetStyle,
@@ -500,6 +503,7 @@ export function AppSidebarLayout({
           </>
         ) : null}
         {children}
+        <ReadingSidebar />
         <BackgroundThreadAnnouncer />
         <SidebarControl showSidebar={showSidebar} />
         {isElectron ? <HistorySwipeNavigation /> : null}

@@ -850,7 +850,6 @@ function BrowserReadingUrlSetting({ disabled }: { readonly disabled: boolean }) 
     <SettingsRow
       title={gt("Reading site")}
       devicePreference
-      description={gt("What the Reading button opens. Its pages look like e-ink paper.")}
       resetAction={
         readingUrl === DEFAULT_BROWSER_READING_URL ? null : (
           <SettingResetButton
