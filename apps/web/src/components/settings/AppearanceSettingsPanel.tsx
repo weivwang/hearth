@@ -16,6 +16,7 @@ import {
   MIN_PANEL_ANIMATION_DURATION_MS,
 } from "@t3tools/contracts/settings";
 import {
+  resolveChannelStageVariant,
   resolveSidebarStageBackdropVariant,
   type SidebarStageBackdropVariant,
   useEnvironmentStageLabel,
@@ -47,8 +48,8 @@ const ENVIRONMENT_IDENTIFICATION_LABELS: Record<EnvironmentIdentificationMode, s
   none: msg("None"),
 };
 
-// The default "artwork" follows the running channel, so it is labeled as that channel's art,
-// or as "None" on Latest. The other channel's art is offered as a fixed choice.
+// The default "artwork" follows the running channel, so it is labeled as that channel's art;
+// Latest shows the blueprint (dev) art. The other channel's art is offered as a fixed choice.
 function environmentIdentificationOptions(
   stageVariant: SidebarStageBackdropVariant | null,
 ): ReadonlyArray<readonly [EnvironmentIdentificationMode, string]> {
@@ -69,9 +70,9 @@ function environmentIdentificationOptions(
     ];
   }
   return [
-    ["artwork", msg("None")],
+    ["artwork", msg("Dev artwork")],
     ["nightly-artwork", msg("Nightly artwork")],
-    ["dev-artwork", msg("Dev artwork")],
+    ["none", msg("None")],
   ];
 }
 
@@ -111,7 +112,7 @@ export function AppearanceSettingsPanel() {
   const settings = useScopedSettings();
   const updateSettings = useUpdateScopedSettings();
   const environmentStageLabel = useEnvironmentStageLabel();
-  const environmentStageVariant = resolveSidebarStageBackdropVariant(environmentStageLabel);
+  const environmentStageVariant = resolveChannelStageVariant(environmentStageLabel);
   const environmentIdentificationOptionList =
     environmentIdentificationOptions(environmentStageVariant);
   const environmentIdentificationLabel = m(

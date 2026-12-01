@@ -11,6 +11,14 @@ export type EnvironmentIdentificationPillLabel = "Dev" | "Nightly";
 
 const STAGE_BACKDROP_VIEW_BOX = "0 0 8192 96";
 
+/** The art that belongs to a release channel by name; Latest has none of its own. */
+export function resolveChannelStageVariant(stageLabel: string): SidebarStageBackdropVariant | null {
+  const normalized = stageLabel.trim().toLowerCase();
+  if (normalized === "nightly") return "nightly";
+  if (normalized === "dev") return "dev";
+  return null;
+}
+
 export function resolveSidebarStageBackdropVariant(
   stageLabel: string,
   mode: EnvironmentIdentificationMode = "artwork",
@@ -18,10 +26,8 @@ export function resolveSidebarStageBackdropVariant(
   if (mode === "nightly-artwork") return "nightly";
   if (mode === "dev-artwork") return "dev";
   if (mode !== "artwork") return null;
-  const normalized = stageLabel.trim().toLowerCase();
-  if (normalized === "nightly") return "nightly";
-  if (normalized === "dev") return "dev";
-  return null;
+  // Latest wears the blueprint too: it is Hearth's own sidebar art, not a warning.
+  return resolveChannelStageVariant(stageLabel) ?? "dev";
 }
 
 export function resolveEnvironmentIdentificationPillLabel(
